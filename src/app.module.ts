@@ -12,6 +12,7 @@ import { UsersModule } from './users/users.module.js';
 import { AuthModule } from './auth/auth.module.js';
 import { RequestIdMiddleware } from './common/middleware/request-id/request-id.middleware.js';
 import { TasksModule } from './tasks/tasks.module.js';
+import { UploadsModule } from './uploads/uploads.module.js';
 
 @Module({
   imports: [
@@ -21,6 +22,7 @@ import { TasksModule } from './tasks/tasks.module.js';
     UsersModule,
     AuthModule,
     TasksModule,
+    UploadsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
