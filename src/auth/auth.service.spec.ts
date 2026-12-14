@@ -3,6 +3,7 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { JwtService } from '@nestjs/jwt';
 import { AuthService } from './auth.service.js';
 import { UsersService } from '../users/users.service.js';
+import { NotificationsService } from '../notifications/notifications.service.js';
 
 describe('AuthService', () => {
   let service: AuthService;
@@ -18,6 +19,12 @@ describe('AuthService', () => {
         {
           provide: JwtService,
           useValue: {},
+        },
+        {
+          provide: NotificationsService,
+          useValue: {
+            welcomeUser: vi.fn(),
+          },
         },
       ],
     }).compile();

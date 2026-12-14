@@ -10,6 +10,7 @@ import { randomUUID } from 'node:crypto';
 import * as bcrypt from 'bcrypt';
 
 import { UsersService } from '../users/users.service.js';
+import { NotificationsService } from '../notifications/notifications.service.js';
 import type { User } from '../users/user.interface.js';
 import type { RegisterDto } from './dto/register.dto.js';
 import type { LoginDto } from './dto/login.dto.js';
@@ -19,6 +20,7 @@ export class AuthService {
   constructor(
     private readonly usersService: UsersService,
     private readonly jwtService: JwtService,
+    private readonly notificationsService: NotificationsService,
   ) {}
 
   // Register a new user
@@ -42,6 +44,12 @@ export class AuthService {
     };
 
     const createdUser = this.usersService.create(user);
+
+    // Request a welcome email after successful registration
+    void this.notificationsService.welcomeUser({
+      name: createdUser.name,
+      email: createdUser.email,
+    });
 
     return {
       id: createdUser.id,
