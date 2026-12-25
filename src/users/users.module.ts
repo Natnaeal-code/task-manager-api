@@ -1,9 +1,13 @@
 import { Module } from '@nestjs/common';
 import { UsersController } from './users.controller.js';
 import { UsersService } from './users.service.js';
+import { UsersRepository } from './users.repository.js';
+import { JwtSecurityModule } from '../auth/jwt-security/jwt-security.module.js';
 
 @Module({
+  imports: [JwtSecurityModule],
   controllers: [UsersController],
-  providers: [UsersService]
+  providers: [UsersService, UsersRepository],
+  exports: [UsersService],
 })
 export class UsersModule {}
